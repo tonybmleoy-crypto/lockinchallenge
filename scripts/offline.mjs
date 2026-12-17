@@ -24,7 +24,12 @@ await writeFile(
 const prefix='lock-in:'+self.registration.scope+':';
 const cacheName=prefix+'${version}';
 const files=${JSON.stringify(['./', ...assets.map((p) => './' + p.slice(5))])};
-self.addEventListener('install',event=>event.waitUntil(caches.open(cacheName).then(c=>c.addAll(files))));
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+ const cache=await caches.open(cacheName);
+ const requests=files.map(file=>new Request(new URL(file,self.registration.scope),{cache:'reload'}));
+ await cache.addAll(requests);
+ await self.skipWaiting();
+})()));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(prefix)&&k!==cacheName).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{
  if(event.request.method!=='GET'||!event.request.url.startsWith(self.registration.scope))return;

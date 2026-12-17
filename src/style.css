@@ -1,5 +1,3 @@
-/* Hallmark: Dose; shape: app screen; signature: daily timeline beside a six-month route map. */
-/* Critique: the route establishes the period, while single-column controls keep daily logging easy. */
 :root {
   color-scheme: light dark;
   --bg: #f7f8f5;
@@ -303,71 +301,6 @@ h1 {
   margin: -10px 0 14px;
   text-decoration: underline;
 }
-.program {
-  background: var(--deep);
-  color: var(--white);
-  border-radius: var(--radius);
-  position: relative;
-  overflow: clip;
-  isolation: isolate;
-  min-height: 191px;
-  display: flex;
-  align-items: center;
-  margin-bottom: 22px;
-}
-.mapArt {
-  position: absolute;
-  inset: 0 0 0 33%;
-  z-index: -1;
-  background: url('/terrain.png') right center/auto 100% no-repeat;
-}
-.programInner {
-  padding: 25px 30px 24px;
-}
-.programLabel {
-  width: fit-content;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 12px;
-  line-height: 1.25;
-  color: var(--pale);
-  background: var(--ghost);
-  border-radius: 20px;
-  padding: 5px 10px;
-}
-.program h2 {
-  font-weight: 600;
-  font-size: 39px;
-  letter-spacing: -1.6px;
-  line-height: 1.12;
-  margin: 12px 0 4px;
-}
-.program h2 span {
-  font-weight: 430;
-  color: var(--pale);
-  font-size: 24px;
-  letter-spacing: -0.8px;
-}
-.program p {
-  font-size: 13px;
-  color: var(--pale);
-}
-.sixmonths {
-  display: flex;
-  gap: 4px;
-  margin-top: 20px;
-  width: 200px;
-}
-.sixmonths i {
-  height: 4px;
-  flex: 1;
-  background: var(--ghost);
-  border-radius: 3px;
-}
-.sixmonths i.lit {
-  background: var(--lime);
-}
 .dashboard {
   display: grid;
   grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
@@ -389,7 +322,6 @@ h1 {
 .statrow,
 .notice,
 .tabs,
-.programLabel,
 .stepper {
   display: flex;
   align-items: center;
@@ -426,10 +358,6 @@ h1 {
   background: var(--soft);
   font-size: 12px;
   white-space: nowrap;
-}
-.tag.accent {
-  color: var(--accent);
-  background: var(--mint);
 }
 .timeline {
   padding-left: 3px;
@@ -519,7 +447,7 @@ p.note {
   font-size: 14px;
   margin-top: 6px;
 }
-.habitprogress {
+progress {
   margin-bottom: 7px;
 }
 progress {
@@ -543,58 +471,9 @@ progress::-webkit-progress-value {
 progress::-moz-progress-bar {
   background: var(--accent);
 }
-.habit {
-  display: flex;
-  align-items: center;
-  position: relative;
-  gap: 10px;
-  min-height: 51px;
-  border-bottom: 1px solid var(--line);
-  font-size: 15px;
-}
-.habit:last-child {
-  border: 0;
-}
-.habit input {
-  opacity: 0;
-  position: absolute;
-  width: 19px;
-  height: 19px;
-  left: 0;
-}
-.checkbox {
-  width: 19px;
-  height: 19px;
-  border: 1.5px solid var(--trail);
-  border-radius: 6px;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-input:focus-visible + .checkbox {
-  outline: 3px solid var(--focus);
-  outline-offset: 2px;
-}
-.done .checkbox {
-  background: var(--accent);
-  color: var(--surface);
-  border-color: var(--accent);
-}
-.done > span:nth-last-child(2),
 .goal.done {
   text-decoration: line-through;
   color: var(--muted);
-}
-.habitIcon {
-  color: var(--muted);
-}
-.habit small {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  color: var(--muted);
-  font-size: 12px;
 }
 .minimal {
   margin-top: 14px;
@@ -912,15 +791,6 @@ fieldset {
   main {
     padding-top: 46px;
   }
-  .program {
-    min-height: 207px;
-  }
-  .slot {
-    min-height: 68px;
-  }
-  .habit {
-    min-height: 54px;
-  }
 }
 @media (max-width: 1120px) {
   .shell {
@@ -944,9 +814,6 @@ fieldset {
   }
   .dashboard {
     gap: 14px;
-  }
-  .habit {
-    gap: 8px;
   }
 }
 @media (max-width: 870px) {
@@ -1033,32 +900,6 @@ fieldset {
   .dateLabel svg {
     width: 13px;
   }
-  .program {
-    min-height: 164px;
-    margin-bottom: 14px;
-  }
-  .programInner {
-    padding: 20px;
-  }
-  .program h2 {
-    font-size: 33px;
-  }
-  .program h2 span {
-    font-size: 21px;
-  }
-  .program p {
-    font-size: 12px;
-  }
-  .sixmonths {
-    width: 155px;
-    margin-top: 14px;
-  }
-  .mapArt {
-    left: 34%;
-    background-size: auto 100%;
-    background-position: 65% center;
-    opacity: 0.65;
-  }
   .dashboard {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1067,15 +908,6 @@ fieldset {
   }
   .panelhead h2 {
     font-size: 20px;
-  }
-  .habitpanel {
-    grid-row: 1;
-  }
-  .habit {
-    min-height: 45px;
-  }
-  .timetable .slot {
-    min-height: 60px;
   }
   .fieldpair {
     grid-template-columns: minmax(0, 1fr);

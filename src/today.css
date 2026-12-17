@@ -1,0 +1,305 @@
+@font-face {
+  font-family: 'Medeo Display';
+  font-weight: 400;
+  src: url('/today/MedeoSansDisplay-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Medeo Display';
+  font-weight: 600;
+  src: url('/today/MedeoSansDisplay-SemiBold.ttf') format('truetype');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Medeo Sans';
+  font-weight: 100 900;
+  src: url('/today/MedeoSansVariable.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Medeo Pixel';
+  src: url('/today/MedeoPixel.ttf') format('truetype');
+  font-display: swap;
+}
+html:has(.home),
+body:has(.home) {
+  background: #101012;
+}
+.shell.home {
+  color-scheme: dark;
+  --bg: #101012;
+  --surface: #252527;
+  --side: #1b1b1e;
+  --ink: white;
+  --muted: #b0b0b9b8;
+  --line: #78788033;
+  --soft: #78788033;
+  --mint: #303f43;
+  --accent: #a2ceb9;
+  --focus: #70b9ff;
+  --shade: #0009;
+  display: block;
+  background: var(--bg);
+  color: var(--ink);
+}
+.home main {
+  max-width: 560px;
+  margin: auto;
+  padding: 0 env(safe-area-inset-right) max(32px, env(safe-area-inset-bottom))
+    env(safe-area-inset-left);
+}
+.home .sidebar {
+  display: none;
+}
+.home .sidebar.shown {
+  display: flex;
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 11;
+  width: min(285px, 85%);
+  overflow: auto;
+  padding-top: calc(23px + env(safe-area-inset-top));
+  padding-bottom: max(20px, env(safe-area-inset-bottom));
+}
+.home .shade {
+  display: block;
+  position: fixed;
+  inset: 0;
+  background: var(--shade);
+  z-index: 10;
+}
+.home .mobileClose {
+  display: grid;
+}
+.home .brandrow {
+  justify-content: space-between;
+}
+.todayView {
+  font:
+    400 16px/20px 'Medeo Display',
+    var(--font);
+  letter-spacing: -0.03em;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.todayView button {
+  letter-spacing: inherit;
+}
+.todayView img {
+  display: block;
+  flex: none;
+}
+.dayHeader,
+.dayCard {
+  background: var(--soft);
+  overflow: clip;
+}
+.dayHeader {
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  gap: 24px;
+  padding: max(60px, env(safe-area-inset-top)) 20px 32px;
+  border-radius: 32px;
+  margin-bottom: 7px;
+}
+.dayWave {
+  background: url('/today/wave.png') center/100% 100% no-repeat;
+  position: absolute;
+  z-index: -1;
+  inset: -15px 0 -11px;
+  opacity: 0.4;
+  pointer-events: none;
+}
+.waveCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.dayControls,
+.dayMenu,
+.dayDate,
+.scheduleToggle,
+.dayHabit,
+.habitRun {
+  display: flex;
+  align-items: center;
+}
+.dayControls,
+.scheduleToggle {
+  justify-content: space-between;
+}
+.dayMenu,
+.dayDate {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+.dayMenu {
+  padding: 10px;
+}
+.dayDate {
+  position: relative;
+  gap: 12px;
+  padding: 12px;
+  cursor: pointer;
+  font-variant-numeric: normal;
+}
+.dayDate input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+.dayDate input::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.dayDate:focus-within,
+.dayHabit input:focus-visible + .dayCheck {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+.dayHeading {
+  display: grid;
+  justify-items: start;
+  gap: 9px;
+  font-size: 24px;
+  line-height: 28px;
+  letter-spacing: -0.03em;
+  color: var(--muted);
+}
+.dayHeading button {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.dayHeading h1 {
+  font:
+    600 36px/40px 'Medeo Display',
+    var(--font);
+  color: var(--ink);
+  letter-spacing: -0.03em;
+}
+.dayCard {
+  border-radius: 24px;
+  padding: 16px 20px;
+}
+.daySchedule {
+  padding: 0;
+}
+.scheduleToggle {
+  padding: 16px 20px;
+  width: 100%;
+  gap: 12px;
+  text-align: left;
+}
+.scheduleToggle:focus-visible {
+  outline-offset: -4px;
+  border-radius: 24px;
+}
+.scheduleToggle[aria-expanded='true'] img,
+.disclose[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.slotPreview {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  font:
+    400 24px/28px 'Medeo Pixel',
+    var(--numbers);
+  font-variation-settings: 'ELSH' 0;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+.slotPreview > span {
+  color: var(--muted);
+}
+.slotPreview strong {
+  font-size: 36px;
+  line-height: 40px;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+.daySchedule .timeline {
+  margin: 0 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.daySchedule .slotinside {
+  overflow-wrap: anywhere;
+}
+.daySchedule .minimal {
+  margin: 4px 20px 16px;
+}
+.dayHabits h2 {
+  font:
+    700 24px/28px 'Medeo Sans',
+    var(--font);
+  letter-spacing: -0.03em;
+  margin-bottom: 12px;
+}
+.dayHabit {
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+  min-height: 52px;
+  gap: 8px;
+  padding: 16px 0;
+}
+.dayHabit + .dayHabit {
+  border-top: 1px solid var(--line);
+}
+.dayHabit input[type='checkbox'] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.dayCheck {
+  display: block;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+}
+.dayHabit input:not(:checked) + .dayCheck {
+  border: 1.5px solid #898990;
+}
+.habitTitle {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.habitRun {
+  margin-left: auto;
+  gap: 4px;
+  color: var(--muted);
+}
+.dayStatus {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: clip;
+  clip-path: inset(50%);
+}
+@media (min-width: 650px) {
+  .home main {
+    padding-top: 24px;
+  }
+}
+@media (hover: hover) {
+  .dayHabit:hover .habitTitle {
+    color: var(--accent);
+  }
+}
