@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { Component, useState } from 'react'
 import { Check, ChevronDown, Timer } from 'lucide-react'
 import { ShaderFill, type Shader } from '@figma/expressive-components'
 import {
@@ -45,6 +45,26 @@ const wave: Shader = {
     zoom: 1,
     glowIntensity: 2,
   },
+}
+
+// ShaderFill observes device-pixel-content-box, which some WebKit versions
+// reject even when WebGPU is available. The header already has a static wave.
+const canRenderWave =
+  'gpu' in navigator &&
+  typeof ResizeObserverEntry !== 'undefined' &&
+  'devicePixelContentBoxSize' in ResizeObserverEntry.prototype
+
+class HeaderWave extends Component {
+  state = { failed: false }
+
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+
+  render() {
+    if (!canRenderWave || this.state.failed) return null
+    return <ShaderFill shader={wave} className="waveCanvas" />
+  }
 }
 
 // Translate only untouched defaults, so names entered in Settings always win.
@@ -130,7 +150,7 @@ export function Today({
     <div className="todayView" lang="en">
       <header className="dayHeader">
         <div className="dayWave" aria-hidden="true">
-          <ShaderFill shader={wave} className="waveCanvas" />
+          <HeaderWave />
         </div>
         <div className="dayControls">
           <button
